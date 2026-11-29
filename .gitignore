@@ -77,3 +77,15 @@ skills/
 queue_*.sqlite*
 thread_history_*.sqlite*
 thread-writer-locks/
+
+# Codex app-server, lock, and local trust runtime state
+*.lock
+*.log.previous
+.hook-trust/
+app-server-control/
+app-server-daemon/
+packages/
+mcp-oauth-locks/
+tui-thread-reference-capabilities/
+transcription-history.jsonl
+hooks.json.*
