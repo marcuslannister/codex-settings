@@ -45,9 +45,6 @@ for i in "${!SEGMENTS[@]}"; do
     grep)
       have rg && guard_deny "Use rg instead of grep. Example: rg -n \"pattern\" path"
       ;;
-    ls)
-      have eza && guard_deny "Use eza instead of ls. Example: eza -la --git"
-      ;;
   esac
 done
 

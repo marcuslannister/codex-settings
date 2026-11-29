@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `hooks/enforce-modern-cli.sh` no longer denies `ls`; the command runs as typed. In Claude Code the same deny cost one extra call for 84 of 282 `ls` calls in 30 days. The Antigravity `guards` adapter runs this hook, so agy no longer denies `ls` either. `grep` stays denied. `hooks/test-hooks.sh` uses `grep` for the parser cases that used `ls`.
 - Ignore Codex runtime state: lock files, `*.log.previous`, `.hook-trust/`, the app-server folders, `packages/` (the app-server binaries, which jj refused to snapshot), `mcp-oauth-locks/`, `tui-thread-reference-capabilities/`, `transcription-history.jsonl`, and the `hooks.json.*` backups.
 
 - Stop the hooks from reading a heredoc body as commands. `lib.sh` has a new `strip_heredocs`, which `read_command` runs first: it drops the body and end word of each heredoc, so `cat >> f <<'EOF'` with a body line that starts with `set`, `env`, or `export` is no longer denied as an environment dump (the same for `block-git-destructive`, `gh-json`, and `enforce-modern-cli`). A body stays checked when the command runs a shell or a script anywhere (`sh`, `bash`, `ssh`, `su`, `sudo -i`, `sudo -s`, `source`, `eval`, `. file`, `./file`, `/path/file.sh`; any letter case), so a body that a later `bash /tmp/fix.sh` runs is still read. An unquoted body keeps its lines with `$` or a backtick, because they expand. A `\` at the end of a line joins the next line first, and an end word with quotes inside (`E"O"F`) is the word without them.
