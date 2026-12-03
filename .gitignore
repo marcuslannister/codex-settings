@@ -89,3 +89,6 @@ mcp-oauth-locks/
 tui-thread-reference-capabilities/
 transcription-history.jsonl
 hooks.json.*
+
+# Codex worktrees
+worktrees/
