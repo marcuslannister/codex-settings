@@ -92,3 +92,6 @@ hooks.json.*
 
 # Codex worktrees
 worktrees/
+
+# Codex mention usage runtime state
+mention_usage.json

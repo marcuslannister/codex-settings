@@ -6,6 +6,7 @@
 - `hooks/gh-json.sh`: the header comment and the two deny messages no longer name a shared cache or the real token. They give the reason for each block: `--paginate` pulls every page, and a read without `--json` returns unstructured output. The checks do not change.
 
 - Ignore `worktrees/`, where Codex keeps its worktrees, so a worktree no longer leaves the repository dirty.
+- Ignore `mention_usage.json`, Codex runtime state, so it no longer leaves the repository dirty.
 
 - `hooks/enforce-modern-cli.sh` no longer denies `ls`; the command runs as typed. In Claude Code the same deny cost one extra call for 84 of 282 `ls` calls in 30 days. The Antigravity `guards` adapter runs this hook, so agy no longer denies `ls` either. `grep` stays denied. `hooks/test-hooks.sh` uses `grep` for the parser cases that used `ls`.
 - Ignore Codex runtime state: lock files, `*.log.previous`, `.hook-trust/`, the app-server folders, `packages/` (the app-server binaries, which jj refused to snapshot), `mcp-oauth-locks/`, `tui-thread-reference-capabilities/`, `transcription-history.jsonl`, and the `hooks.json.*` backups.
