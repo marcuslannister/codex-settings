@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `hooks/block-git-destructive.sh` now denies a `git push` that removes remote refs: `--delete`, `-d`, `--mirror`, `--prune`, or a `:<ref>` refspec. It also reads a shortened long option (`--de`, `--force-w`, `--amen`). Before, these passed. Quoting tricks and Git config still pass, so the hook stops mistakes, not a hostile command. Codex and the Antigravity `guards` plugin use this hook, so run such a push yourself when you want it.
 - `hooks/gh-json.sh`: the header comment and the two deny messages no longer name a shared cache or the real token. They give the reason for each block: `--paginate` pulls every page, and a read without `--json` returns unstructured output. The checks do not change.
 
 - Ignore `worktrees/`, where Codex keeps its worktrees, so a worktree no longer leaves the repository dirty.

@@ -26,22 +26,28 @@ for seg in "${SEGMENTS[@]}"; do
   # `--force-with-lease`) and branches like `push origin feature-f` don't
   # false-positive, and bundled short flags (`-fu`) and forced refspecs
   # (`+branch`) don't false-negative.
+  # A push that removes remote refs stays blocked for the same reason.
   if arg '^push\b'; then
-    force=
+    force='' remove=''
     for tok in ${args#push}; do
       case $tok in
-        --force | --force-with-lease | --force-with-lease=*) force=1 ;;
+        --force | --force-w*) force=1 ;;     # git accepts any unique start of a long option
+        --de* | --m* | --pru*) remove=1 ;;   # --delete, --mirror, --prune
         --*) ;;                              # other long options never force alone
-        -*) [[ $tok == *f* ]] && force=1 ;;  # short cluster, e.g. -f, -fu, -uf
+        -*)                                  # short cluster, e.g. -f, -fu, -uf, -d
+          [[ $tok == *f* ]] && force=1
+          [[ $tok == *d* ]] && remove=1 ;;
         +*) force=1 ;;                       # forced refspec, e.g. +main
+        :?*) remove=1 ;;                     # empty source, e.g. :old-branch
       esac
     done
     [[ $force ]] && deny "\`git push\` with a force flag or a forced refspec (\`+ref\`) rewrites published history."
+    [[ $remove ]] && deny "\`git push\` with \`--delete\`, \`-d\`, \`--mirror\`, \`--prune\`, or \`:ref\` removes remote refs."
   fi
   arg '^reset\b.*--hard'        && deny "\`git reset --hard\`."
   arg '^restore\b'              && deny "\`git restore\`."
   arg '^filter-(branch|repo)\b' && deny "\`git filter-branch\`/\`filter-repo\` rewrites published history."
-  arg '^commit\b.*--amend'      && deny "\`git commit --amend\`. No amend unless asked."
+  arg '^commit\b.*--am'         && deny "\`git commit --amend\`. No amend unless asked."
   arg '^worktree\b'             && deny "\`git worktree\`. No CLI worktree unless asked."
   # `git checkout -- <path>` and `git checkout -f` discard working-tree changes,
   # exactly as `git restore` does. A plain branch checkout stays allowed.
