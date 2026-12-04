@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 # Enforces the `gh` read rules (rules/github.md): every read passes --json, and
-# --paginate bypasses the shared cache. Each `gh` command is judged on its own,
+# --paginate is blocked so agents page manually. Each `gh` command is judged on its own,
 # so one --json cannot excuse a human-format read beside it.
 source "$(dirname "$0")/lib.sh"
 read_command "$(cat)"
@@ -18,14 +18,14 @@ for seg in "${SEGMENTS[@]}"; do
   arg() { grep -qE -- "$1" <<<"$args"; }
 
   if arg '^api\b' && arg '--paginate'; then
-    guard_deny "Blocked: \`gh api --paginate\` bypasses the shared cache and uses the real token.
+    guard_deny "Blocked: \`gh api --paginate\` pulls every page and can burn quota or flood context.
 Page manually, or ask the user before you pull the full list."
   fi
 
   if { arg "$READ_SUBCOMMAND_RE" || arg "$SEARCH_RE"; } \
     && ! arg '--json' && ! arg "$NO_JSON_FORM"; then
     guard_deny "Blocked: \`gh ${args:0:60}\` reads without --json <fields>.
-Human-format reads delegate to the real token instead of the shared cache. Add --json with the fields you need. \`gh pr diff\` and run logs are the exceptions."
+Add --json with only the fields you need so output stays structured and compact. \`gh pr diff\` and run logs are the exceptions."
   fi
 done
 
