@@ -95,3 +95,6 @@ worktrees/
 
 # Codex mention usage runtime state
 mention_usage.json
+
+# Codex slash command usage runtime state
+slash_command_usage.json
