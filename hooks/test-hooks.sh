@@ -20,6 +20,9 @@ mkdir -p "$sj" "$fixtures/scoop/shims"; : > "$sj/jq.exe"; chmod +x "$sj/jq.exe"
 gs=$(HOME=$fixtures PATH="$fixtures/scoop/shims:$PATH" "$BASH" -c 'OSTYPE=msys; source ./lib.sh; echo "${PATH%%:*}"')
 checks=$((checks + 1)); [ "$gs" = "$sj" ] || { echo "FAIL lib.sh: Scoop jq folder not first on PATH: $gs"; fail=$((fail + 1)); }
 
+no_scoop=$(HOME=$fixtures PATH="$PATH" "$BASH" -e -c 'OSTYPE=msys; source ./lib.sh; echo sourced')
+checks=$((checks + 1)); [ "$no_scoop" = sourced ] || { echo "FAIL lib.sh: source failed when Scoop jq was absent: $no_scoop"; fail=$((fail + 1)); }
+
 scoop_root_is() {
   checks=$((checks + 1))
   gr=$(unset SCOOP; [ "$2" = - ] || export SCOOP=$2; HOME=/h "$BASH" -c 'source ./lib.sh; scoop_root; echo "$SCOOP_ROOT"')

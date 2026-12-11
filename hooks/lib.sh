@@ -17,6 +17,6 @@ scoop_root() {
 case $OSTYPE in msys* | cygwin*)
   jq() { command jq -b "$@"; }
   scoop_root
-  [[ -x $SCOOP_ROOT/apps/jq/current/jq.exe ]] && PATH=$SCOOP_ROOT/apps/jq/current:$PATH
+  if [[ -x $SCOOP_ROOT/apps/jq/current/jq.exe ]]; then PATH=$SCOOP_ROOT/apps/jq/current:$PATH; fi
   ;;
 esac
