@@ -76,6 +76,7 @@ skills/
 .sandbox_migration
 queue_*.sqlite*
 thread_history_*.sqlite*
+turn_metadata_*.sqlite*
 thread-writer-locks/
 
 # Codex app-server, lock, and local trust runtime state
