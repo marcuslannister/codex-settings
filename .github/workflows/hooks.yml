@@ -29,11 +29,13 @@ jobs:
       # jq is the only tool the tests need.
       - name: Install jq
         run: |
-          case "$RUNNER_OS" in
-            macOS) brew install jq ;;
-            Linux) sudo apt-get update && sudo apt-get install -y jq ;;
-            Windows) choco install jq --no-progress -y ;;
-          esac
+          if ! command -v jq >/dev/null 2>&1; then
+            case "$RUNNER_OS" in
+              macOS) brew install jq ;;
+              Linux) sudo apt-get update && sudo apt-get install -y jq ;;
+              Windows) choco install jq --no-progress -y ;;
+            esac
+          fi
       - name: Show versions
         run: |
           bash --version | head -n 1

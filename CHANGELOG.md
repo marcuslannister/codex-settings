@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Retire the command guard, formatting, Anvil redirect, and custom Nowledge capture hooks. Keep context handoff as the only repository-managed hook. Put shell command rules in `policy/default.codexpolicy` and `AGENTS.md`. Remove unused per-task policies and the LiteLLM config.
+- Rename the Anvil file server to `anvil-emacs-eval` so its configured name matches the exposed tool names.
 - `hooks/block-git-destructive.sh` now denies a `git push` that removes remote refs: `--delete`, `-d`, `--mirror`, `--prune`, or a `:<ref>` refspec. It also reads a shortened long option (`--de`, `--force-w`, `--amen`). Before, these passed. Quoting tricks and Git config still pass, so the hook stops mistakes, not a hostile command. Codex and the Antigravity `guards` plugin use this hook, so run such a push yourself when you want it.
 - `hooks/gh-json.sh`: the header comment and the two deny messages no longer name a shared cache or the real token. They give the reason for each block: `--paginate` pulls every page, and a read without `--json` returns unstructured output. The checks do not change.
 

@@ -41,7 +41,37 @@ prefix_rule(
 )
 
 prefix_rule(
-    pattern = ["rm", "-rf"],
+    pattern = ["rm", ["-rf", "-fr"]],
     decision = "forbidden",
-    match = [["rm", "-rf", "/"]],
+    match = [["rm", "-rf", "/"], ["rm", "-fr", "/"]],
+)
+
+prefix_rule(
+    pattern = ["git", "reset", "--hard"],
+    decision = "forbidden",
+    match = [["git", "reset", "--hard"]],
+)
+
+prefix_rule(
+    pattern = ["git", "restore"],
+    decision = "forbidden",
+    match = [["git", "restore", "."]],
+)
+
+prefix_rule(
+    pattern = ["git", "clean", ["-f", "-fd", "-xfd"]],
+    decision = "forbidden",
+    match = [["git", "clean", "-fd"]],
+)
+
+prefix_rule(
+    pattern = ["git", "commit", ["--no-verify", "-n", "--amend"]],
+    decision = "forbidden",
+    match = [["git", "commit", "--no-verify"]],
+)
+
+prefix_rule(
+    pattern = ["git", "push", ["--force", "-f", "--force-with-lease"]],
+    decision = "forbidden",
+    match = [["git", "push", "--force"]],
 )

@@ -20,20 +20,11 @@ jq_program='
       | select((.hooks // []) | length > 0)
     );
   def command_hook($path): { type: "command", command: ("bash " + ($path | @sh)) };
-  def pre_tool_hooks($root): [
-    command_hook($root + "/hooks/enforce-modern-cli.sh"),
-    command_hook($root + "/hooks/block-git-destructive.sh"),
-    command_hook($root + "/hooks/block-env-dump.sh"),
-    command_hook($root + "/hooks/gh-json.sh")
-  ];
 
   .hooks |= (. // {})
-  | .hooks.PreToolUse = ((.hooks.PreToolUse // [] | strip) + [
-      { matcher: "Bash", hooks: pre_tool_hooks($root) },
-      { matcher: "Bash|Read", hooks: [command_hook($root + "/hooks/redirect-to-anvil.sh")] }
-    ])
+  | .hooks.PreToolUse = (.hooks.PreToolUse // [] | strip)
+  | if (.hooks.PreToolUse | length) == 0 then del(.hooks.PreToolUse) else . end
   | .hooks.PostToolUse = ((.hooks.PostToolUse // [] | strip) + [
-      { matcher: "Write|Edit|MultiEdit", hooks: [command_hook($root + "/hooks/format-json.sh")] },
       { hooks: [command_hook($root + "/hooks/context-handoff.sh")] }
     ])
 '

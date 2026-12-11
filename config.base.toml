@@ -38,15 +38,12 @@ args = [ "--server-id=anvil", "--init-function=anvil-enable", "--stop-function=a
 [mcp_servers.anvil.tools.emacs-eval]
 approval_mode = "approve"
 
-[mcp_servers.emacs-eval]
+[mcp_servers.anvil-emacs-eval]
 command = "anvil-stdio.sh"
 args = [ "--server-id=emacs-eval"]
 
-[mcp_servers.emacs-eval.tools.file-batch-across]
+[mcp_servers.anvil-emacs-eval.tools.file-batch-across]
 approval_mode = "approve"
-
-[plugins."waza@waza"]
-enabled = false
 
 [plugins."visualize@openai-bundled"]
 enabled = true
