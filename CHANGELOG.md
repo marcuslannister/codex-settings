@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `docs/agents/domain.md` names `GLOSSARY.md`, not `CONTEXT.md`, as the glossary file.
 - Retire the command guard, formatting, Anvil redirect, and custom Nowledge capture hooks. Keep context handoff as the only repository-managed hook. Put shell command rules in `policy/default.codexpolicy` and `AGENTS.md`. Remove unused per-task policies and the LiteLLM config.
 - Rename the Anvil file server to `anvil-emacs-eval` so its configured name matches the exposed tool names.
 - Keep Windows hooks running when Scoop has no direct `jq.exe` install.
