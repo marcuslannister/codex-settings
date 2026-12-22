@@ -99,3 +99,8 @@ mention_usage.json
 
 # Codex slash command usage runtime state
 slash_command_usage.json
+
+# Codex sandbox state and secrets
+.sandbox-secrets/
+.sandbox/
+cap_sid
